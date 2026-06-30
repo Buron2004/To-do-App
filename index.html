@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ledger — Task List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="page-header-top">
+        <h1 class="page-title">Ledger</h1>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Switch to light mode"
+          aria-pressed="false"
+        >
+          <span class="theme-toggle-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="page-subtitle">A running record of what's left to do.</p>
+    </header>
+
+    <main class="ledger" aria-label="Todo application">
+      <form id="task-form" class="entry-row" autocomplete="off">
+        <input
+          type="text"
+          id="task-input"
+          class="entry-input"
+          placeholder="Add an entry…"
+          aria-label="New task description"
+          maxlength="200"
+        >
+
+        <label class="priority-select-wrap" for="priority-input">
+          <span class="visually-hidden">Priority</span>
+          <select id="priority-input" class="priority-select" aria-label="Priority for new task">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+
+        <input
+          type="date"
+          id="due-date-input"
+          class="due-date-input"
+          aria-label="Due date for new task (optional)"
+        >
+
+        <button type="submit" class="add-button">
+          <span aria-hidden="true">+</span>
+          <span class="visually-hidden">Add entry</span>
+        </button>
+      </form>
+
+      <div class="filter-row" role="group" aria-label="Filter tasks by status">
+        <div class="filter-tabs">
+          <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-tab" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" class="filter-tab" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+        <span class="task-count" id="task-count" aria-live="polite">0 tasks left</span>
+      </div>
+
+      <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+
+      <p class="empty-state" id="empty-state" hidden>Nothing here yet. Add your first entry above.</p>
+
+      <div class="ledger-footer">
+        <span class="ledger-footer-hint">Double-click an entry to edit it.</span>
+        <button type="button" id="clear-completed" class="clear-completed">Clear completed</button>
+      </div>
+    </main>
+
+    <p class="storage-note" id="storage-note" hidden>
+      Your browser is blocking local storage, so entries won't be saved between visits.
+    </p>
+  </div>
+
+  <template id="task-template">
+    <li class="task" draggable="true">
+      <button type="button" class="drag-handle" aria-label="Reorder entry. Press and drag to move.">
+        <span class="drag-handle-dot"></span>
+        <span class="drag-handle-dot"></span>
+        <span class="drag-handle-dot"></span>
+        <span class="drag-handle-dot"></span>
+        <span class="drag-handle-dot"></span>
+        <span class="drag-handle-dot"></span>
+      </button>
+
+      <input type="checkbox" class="task-checkbox" aria-label="Mark task complete">
+
+      <div class="task-body">
+        <span class="task-text" tabindex="0" role="button" aria-label="Double-click or press Enter to edit"></span>
+        <input type="text" class="task-edit-input" maxlength="200" hidden>
+        <span class="task-due-date"></span>
+      </div>
+
+      <span class="priority-badge" data-priority=""></span>
+
+      <button type="button" class="delete-button" aria-label="Delete task">
+        <span aria-hidden="true">×</span>
+      </button>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
