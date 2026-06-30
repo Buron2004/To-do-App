@@ -32,11 +32,11 @@ Ledger is a fully client-side todo application built with plain HTML, CSS, and J
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/<YOUR_USERNAME>/<PROJECT_NAME>.git
+   git clone https://github.com/Buron2004/To-do-App.git
    ```
 2. Move into the project folder:
    ```bash
-   cd <PROJECT_NAME>
+   cd To-do-App
    ```
 3. Open the app — either double-click `index.html` in your file explorer, or serve it locally:
    ```bash
